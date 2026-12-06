@@ -67,7 +67,7 @@ Working back from March 12:
 
 Passwords and verification codes stay with the owner.
 
-- [ ] Free GitHub organization for the HOA; create the public repo there and push
+- [x] Free GitHub organization for the HOA (`indy-lawrence-woods-hoa`); public repo `website` created and pushed
 - [ ] Cloudflare account
 - [ ] Zoho Mail account for the HOA domain
 
