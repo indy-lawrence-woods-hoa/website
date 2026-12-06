@@ -41,9 +41,10 @@ A project-wide find-and-replace in your editor does this in one step.
 ### Adding a document
 
 1. Put the PDF in `site/files/` (create the folder the first time).
-2. Add a line to the right list in `site/documents/index.html`, copying an existing line:
+2. Add a line to the right list in `site/documents/index.html`, copying an existing line
+   (PDF links open in a new tab, via `target="_blank"`):
    ```html
-   <li><a href="/files/my-document.pdf">My document</a> <span class="muted">(PDF, 200 KB)</span></li>
+   <li><a href="/files/my-document.pdf" target="_blank" rel="noopener">My document</a> <span class="muted">(PDF, 200 KB)</span></li>
    ```
 
 ### Adding an event
