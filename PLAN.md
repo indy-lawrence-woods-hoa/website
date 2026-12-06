@@ -68,15 +68,15 @@ Working back from March 12:
 Passwords and verification codes stay with the owner.
 
 - [x] Free GitHub organization for the HOA (`indy-lawrence-woods-hoa`); public repo `website` created and pushed
-- [ ] Cloudflare account
+- [x] Cloudflare account (separate `IndyLawrenceWoodsHOA` account, 2FA on)
 - [ ] Zoho Mail account for the HOA domain
 
 ## Phase 4: Test deploy (owner + Claude)
 
-- [ ] Connect the GitHub repo to Cloudflare Pages (no build command; output directory `site`)
-- [ ] Site live at `https://<project>.pages.dev`; run `tools/check_links.py` against it
+- [x] Connect the GitHub repo to Cloudflare Pages (project `indylawrencewoods`; no build command; output directory `site`)
+- [x] Site live at `https://indylawrencewoods.pages.dev`; `tools/check_links.py` passes against it
 - [ ] Check every page on a phone (layout was only checked at desktop width)
-- [ ] Turn on Web Analytics for the Pages project, push any commit to redeploy, and confirm Cloudflare injected the analytics script
+- [x] Turn on Web Analytics for the Pages project, push any commit to redeploy, and confirm Cloudflare injected the analytics script
 
 ## Phase 5: Email (owner + Claude)
 
