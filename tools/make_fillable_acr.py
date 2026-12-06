@@ -5,9 +5,12 @@ Usage (from the repo root):
 
 The printable ACR is a text PDF whose blanks are runs of underscores. This
 script lays a typeable field over each blank: text boxes for lines, check
-boxes for the short "__" blanks. Coordinates were measured from the original
-with PyMuPDF (page.get_text("words")); if the printable form ever changes,
-re-measure and update FIELDS below.
+boxes for the short "__" blanks. Page 4 (ACR Board Action) is left flat
+on purpose: it is for the Board of Directors, not residents.
+
+Coordinates were measured from the original with PyMuPDF
+(page.get_text("words")); if the printable form ever changes, re-measure
+and update FIELDS below.
 
 Needs PyMuPDF (pip install pymupdf).
 """
@@ -60,18 +63,8 @@ FIELDS = [
     # Page 3: acknowledgement
     (2, TEXT, "homeowner_signature", "Homeowner's signature (type your name, or use Preview's Sign tool)", (185, 564, 387, 578)),
     (2, TEXT, "signature_date", "Date", (108, 577, 305, 591)),
-    # Page 4: board action (for the board's use)
-    (3, CHECK, "board_approved", "Approved", (180, 100, 191, 114)),
-    (3, CHECK, "board_deferred", "Deferred", (180, 128, 191, 142)),
-    (3, CHECK, "board_more_info", "Additional information required", (229, 156, 241, 170)),
-    (3, MULTI, "board_more_info_text", "Additional information required", (108, 170, 503, 212)),
-    (3, CHECK, "board_other", "Other", (180, 226, 191, 240)),
-    (3, MULTI, "board_other_text", "Other", (108, 240, 503, 282)),
-    (3, CHECK, "board_denied", "Denied", (180, 311, 191, 325)),
-    (3, MULTI, "board_denied_text", "Reason denied", (108, 325, 503, 367)),
-    (3, MULTI, "board_comments", "Comments", (108, 421, 503, 463)),
-    (3, TEXT, "board_signature", "Board member signature", (72, 504, 395, 517)),
-    (3, TEXT, "board_date", "Date", (72, 544, 187, 558)),
+    # Page 4 (ACR Board Action) intentionally has no fields: it is for the Board of
+    # Directors only, so residents cannot type into it.
 ]
 
 

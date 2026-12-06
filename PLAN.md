@@ -48,7 +48,7 @@ Working back from March 12:
 - [x] Export pages, posts, events, and media from WordPress
 - [x] Download every file the content links to, at the same paths
 - [x] Write the pages: Home, About, Documents, ACR, Events, News, Archive, 404
-- [x] Fillable ACR PDF (`tools/make_fillable_acr.py`, 47 fields; values survive save and reopen)
+- [x] Fillable ACR PDF (`tools/make_fillable_acr.py`, 36 fields on pages 1–3; page 4 "ACR Board Action" left flat for the board; tested in macOS Preview)
 - [x] AdSense snippet on every page; `ads.txt`
 - [x] `_redirects` for old WordPress URLs, `_headers`, `robots.txt`, `sitemap.xml`, favicons
 - [x] Link and redirect checker (`tools/check_links.py`), passing against `wrangler pages dev`
@@ -60,7 +60,7 @@ Working back from March 12:
 ## Phase 2: Review (owner)
 
 - [ ] Preview locally and request changes
-- [ ] Test the fillable ACR in macOS Preview: type, save, reopen, check the values are still there
+- [x] Test the fillable ACR in macOS Preview: type, save, reopen, check the values are still there
 - [ ] Optional: show the board
 
 ## Phase 3: Accounts (owner)
