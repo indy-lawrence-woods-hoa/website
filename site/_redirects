@@ -1,0 +1,34 @@
+# Cloudflare Pages redirects: old WordPress addresses -> new pages.
+# Format: <old path> <new path> <status>. First match wins.
+# Exact rules first, wildcard (*) rules last (Cloudflare checks exact rules faster).
+# PDFs and images keep their old /wp-content/uploads/ paths, so they need no rules.
+
+# Pages
+/index.php                      /                301
+/index.php/                     /                301
+/index.php/about/               /about/          301
+/index.php/about                /about/          301
+/index.php/documents/           /documents/      301
+/index.php/documents            /documents/      301
+/index.php/events-calendar/     /events/         301
+/index.php/events-calendar      /events/         301
+/index.php/newsletter/          /                301
+/index.php/newsletter           /                301
+
+# Posts
+/index.php/2023/09/29/why-we-need-to-limit-rentals/   /archive/why-we-need-to-limit-rentals/   301
+/index.php/2023/09/29/why-we-need-to-limit-rentals    /archive/why-we-need-to-limit-rentals/   301
+/index.php/2021/08/14/rental-property-caps/           /archive/rental-property-caps/           301
+/index.php/2021/08/14/rental-property-caps            /archive/rental-property-caps/           301
+/index.php/2020/04/09/__trashed/                      /news/spring-lawn-care/                  301
+/index.php/2020/04/09/__trashed                       /news/spring-lawn-care/                  301
+/index.php/2020/04/01/our-old-website/                /news/our-old-website/                   301
+/index.php/2020/04/01/our-old-website                 /news/our-old-website/                   301
+
+# Old WordPress feeds
+/feed/                          /news/           301
+/index.php/feed/                /news/           301
+
+# Wildcards: every old event page, and category listings
+/index.php/events/*             /events/         301
+/index.php/category/*           /news/           301

@@ -1,0 +1,106 @@
+/* Lawrence Woods community site. One stylesheet for every page. */
+
+:root {
+  --text: #1d2327;
+  --muted: #5b6770;
+  --bg: #ffffff;
+  --panel: #f3f7fa;
+  --line: #dde3e8;
+  --accent: #0b6bb5;       /* links and buttons (passes WCAG AA contrast on white) */
+  --accent-hover: #084f86;
+  --notice: #fff6e0;
+  --notice-line: #e8c26a;
+  --max: 64rem;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { color: var(--accent-hover); }
+
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+h1 { font-size: 2rem; margin: 0 0 1rem; }
+h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; }
+h3 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--accent); color: #fff; padding: 0.5rem 1rem;
+}
+.skip:focus { left: 0; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.site-header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+.brand { font-size: 1.2rem; font-weight: 600; color: var(--text); text-decoration: none; }
+.site-header ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; }
+.site-header nav a { color: var(--text); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.site-header nav a:hover { color: var(--accent); }
+.site-header nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+
+main { padding-top: 2rem; padding-bottom: 3rem; }
+
+/* Home */
+.hero { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; margin-bottom: 1rem; }
+.hero img { border-radius: 6px; flex: 0 0 auto; }
+.hero > div { flex: 1 1 18rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin: 1.5rem 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.25rem 1.25rem 1rem; }
+.card h2 { margin-top: 1rem; }
+.card.townsq { border-left: 4px solid var(--accent); }
+.card.notice { background: var(--notice); border-color: var(--notice-line); }
+
+ul.links, ul.docs, ul.events, ul.post-list { padding-left: 1.1rem; }
+ul.links li, ul.docs li, ul.events li, ul.post-list li { margin: 0.4rem 0; }
+ul.events li { margin-bottom: 0.9rem; }
+
+.muted { color: var(--muted); font-size: 0.95em; }
+
+.button {
+  display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+  padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600;
+}
+.button:hover { background: var(--accent-hover); color: #fff; }
+.button.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.button.secondary:hover { background: var(--panel); color: var(--accent-hover); }
+
+.calendar iframe { width: 100%; height: 32rem; border: 1px solid var(--line); border-radius: 8px; }
+
+/* Posts */
+.post { max-width: 42rem; }
+.post img { border-radius: 4px; }
+.post p > img:first-child { float: left; margin: 0.3rem 1.25rem 0.75rem 0; max-width: 45%; }
+.post figure { margin: 1rem 0; }
+.post figcaption { color: var(--muted); font-size: 0.9rem; }
+.crumbs { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.notice-inline { background: var(--notice); border-left: 4px solid var(--notice-line); padding: 0.6rem 0.9rem; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--line); background: var(--panel); font-size: 0.95rem; color: var(--muted); }
+.site-footer .wrap { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+.site-footer p { margin: 0.3rem 0; }
+.footer-links { margin-top: 0.6rem !important; }
+
+@media (max-width: 40rem) {
+  h1 { font-size: 1.6rem; }
+  .post p > img:first-child { float: none; display: block; max-width: 100%; margin: 0 0 1rem; }
+}
