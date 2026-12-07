@@ -98,7 +98,7 @@ Passwords and verification codes stay with the owner.
 - [x] Attach `indylawrencewoods.org` and `www` to the Pages project (Cloudflare replaced the temporary records itself). Redirect Rule "Redirect from WWW to root" sends `www` to the bare domain (301, keeps the query string) (Pages can't attach the apex until the zone is active); wait for Active + certificate
 - [x] Verify from outside: site, HTTPS, redirects, `ads.txt`, mail records (`check_links.py` passes against the live domain)
 - [x] Check `robots.txt` (unchanged; Cloudflare added nothing): Cloudflare's Bot Preference Sync (left on) prepends lines; make sure Googlebot and Mediapartners-Google aren't blocked and the sitemap line survives
-- [ ] Send and receive test email both ways (owner)
+- [x] Send and receive test email both ways (owner; worked 2026-12-06)
 - [x] Submit `sitemap.xml` in Search Console (2026-12-06). An old DotNetNuke `SiteMap.aspx` from 2013 is still listed there; it can be removed
 - [ ] Next day: check the old HostGator webmail for any stragglers
 
