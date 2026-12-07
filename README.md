@@ -99,7 +99,7 @@ Cloudflare Pages settings: no build command, build output directory `site`.
 
 | Service | Used for |
 |---|---|
-| Cloudflare | Hosting (Pages), DNS, Web Analytics, domain registration |
+| Cloudflare | Hosting (Pages), DNS, Web Analytics, and domain registration (from 2027) |
 | Zoho Mail | The HOA mailbox |
 | GitHub | This repository (in the HOA's GitHub organization) |
 | Google AdSense | Ads (the script tag in each page's `<head>`, plus `ads.txt`) |
@@ -107,3 +107,46 @@ Cloudflare Pages settings: no build command, build output directory `site`.
 Account logins are kept by the board, never in this repository. The repository
 is public, so never commit passwords, API keys, or residents' personal
 information.
+
+## Handoff
+
+Everything the site needs lives in the accounts below. Today all of them are
+run by one volunteer's login. To let someone else help, or take over, add
+them to each account **with their own login**. Never share a password. Each
+step can be undone later by removing the person.
+
+| What | Where | Who can manage it today |
+|---|---|---|
+| Website files | GitHub organization `indy-lawrence-woods-hoa`, repository `website` | Organization owners |
+| Hosting (Pages project `indylawrencewoods`), DNS, Web Analytics, the www-to-root redirect rule | Cloudflare account **IndyLawrenceWoodsHOA** | Account members |
+| Domain registration | Launchpad (HostGator's registrar) until the move to Cloudflare Registrar in 2027 (see [PLAN.md](PLAN.md)); then the same Cloudflare account. The domain expires every July 17. | The HostGator account holder; then Cloudflare account members |
+| `hoa@indylawrencewoods.org` mailbox | Zoho Mail, organization "Lawrence Woods Homeowners Association" (admin console: mailadmin.zoho.com) | Zoho organization admins |
+| Search listing | Google Search Console, domain property `indylawrencewoods.org` | Property owners |
+| Ads | Google AdSense (publisher ID in `site/ads.txt`) | The AdSense account holder |
+
+### Adding a second person
+
+1. **GitHub:** github.com/indy-lawrence-woods-hoa → People → Invite member →
+   role **Owner**. They can then edit and publish the site.
+2. **Cloudflare:** IndyLawrenceWoodsHOA account → Manage Account → Members →
+   Invite → role **Administrator**. They can then manage hosting, DNS, and
+   (once moved) the domain renewal.
+3. **Zoho Mail:** Admin console → Users → add them, then make them an
+   **admin** of the organization. They can then reset the hoa@ password and
+   manage the mailbox. For someone who only needs to read and send HOA mail,
+   give them hoa@ mailbox access instead.
+4. **Search Console** (optional): Settings → Users and permissions → Add user.
+
+### DNS records that must not be lost
+
+These live in the Cloudflare DNS for `indylawrencewoods.org`. If the domain
+ever moves to another DNS provider, copy them across first:
+
+- Website: `@` and `www`, both CNAME to `indylawrencewoods.pages.dev`, proxied
+  (Cloudflare Pages creates these itself when a custom domain is attached)
+- Email (Zoho): MX `mx.zoho.com` (10), `mx2.zoho.com` (20), `mx3.zoho.com`
+  (50); TXT `v=spf1 include:zohomail.com ~all`; TXT `zmail._domainkey` (DKIM
+  key, shown in Zoho's admin console under Domains → Email Configuration →
+  DKIM); TXT `_dmarc` `v=DMARC1; p=none; rua=mailto:hoa@indylawrencewoods.org`
+- Verification: TXT `google-site-verification=…` (Search Console) and TXT
+  `zoho-verification=…` (Zoho)
