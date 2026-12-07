@@ -27,7 +27,7 @@ Working back from March 12:
 | DNS | Cloudflare (free) | Same account as hosting |
 | Registrar | Cloudflare Registrar (wholesale price) | Domain, DNS, hosting, and email routing in one account, which makes handoff simple |
 | Repository | **Public** GitHub repo in a free GitHub organization for the HOA | Everything in it is already public on the website. Handoff means adding the next person as an organization owner. |
-| Email | Dedicated mailbox for the HOA address (Zoho Mail) | The HOA replies *from* its address, so forwarding alone isn't enough. A mailbox owned by the HOA, not a personal Gmail, survives a handoff. |
+| Email | Dedicated mailbox for the HOA address (Zoho Mail, Forever Free plan) | The HOA replies *from* its address, so forwarding alone isn't enough. A mailbox owned by the HOA, not a personal Gmail, survives a handoff. |
 | Analytics | Cloudflare Web Analytics (replaces StatCounter) | Free and privacy-friendly. Turned on in the Pages dashboard; Cloudflare adds the script on the next deploy, so no code lives in the site. |
 | Ads | Keep Google AdSense (auto ads) | Same publisher ID; `ads.txt` carried over |
 | Old URLs | PDFs keep their `/wp-content/uploads/…` paths; old page and post URLs 301-redirect via `site/_redirects` | Links saved in old emails and bookmarks keep working |
@@ -69,7 +69,7 @@ Passwords and verification codes stay with the owner.
 
 - [x] Free GitHub organization for the HOA (`indy-lawrence-woods-hoa`); public repo `website` created and pushed
 - [x] Cloudflare account (separate `IndyLawrenceWoodsHOA` account, 2FA on)
-- [ ] Zoho Mail account for the HOA domain
+- [x] Zoho Mail account for the HOA domain (Forever Free; domain verified; `hoa@` mailbox created)
 
 ## Phase 4: Test deploy (owner + Claude)
 
@@ -80,8 +80,8 @@ Passwords and verification codes stay with the owner.
 
 ## Phase 5: Email (owner + Claude)
 
-- [ ] Set up the HOA mailbox in Zoho (domain verification uses a DNS record, which can be added at HostGator for now)
-- [ ] Import the old HostGator mailbox into Zoho (Zoho's migration tool) while both still work
+- [x] Set up the HOA mailbox in Zoho (verification TXT record added at HostGator on 2026-12-06)
+- [x] ~~Import the old HostGator mailbox into Zoho~~ Not needed: the owner has no old HostGator mail worth keeping
 - [ ] Download a full cPanel backup of the HostGator account and keep it off HostGator
 
 ## Phase 6: DNS cutover (owner + Claude)
@@ -89,7 +89,8 @@ Passwords and verification codes stay with the owner.
 - [ ] Export the current zone file from cPanel's Zone Editor (Cloudflare's import is a scan and can miss records)
 - [ ] Add the domain to Cloudflare; compare its imported records against the zone file and review:
   - [ ] the `google-site-verification=…` TXT record (keeps Search Console verified)
-  - [ ] Zoho MX records, plus SPF, DKIM, and DMARC
+  - [ ] Zoho MX records (mx/mx2/mx3.zoho.com), SPF `v=spf1 include:zohomail.com ~all` replacing HostGator's, the Zoho DKIM record (`zmail._domainkey`, value in Zoho admin under DNS Mapping), the `zoho-verification` TXT, and a DMARC record
+  - [ ] In Zoho, click "Verify all records" under Email Setup > DNS Mapping
   - [ ] remove records that point at HostGator
 - [ ] Attach `indylawrencewoods.org` and `www` to the Pages project
 - [ ] Change nameservers at Launchpad/HostGator to Cloudflare's (owner)
@@ -99,7 +100,7 @@ Passwords and verification codes stay with the owner.
 
 ## Phase 7: Wind down HostGator (owner + Claude)
 
-- [ ] Final mail sync from HostGator to Zoho
+- [x] ~~Final mail sync from HostGator to Zoho~~ Not needed (no mail migration)
 - [ ] Confirm nothing still points at HostGator
 - [ ] Let the plan lapse on 2027-03-12
 
