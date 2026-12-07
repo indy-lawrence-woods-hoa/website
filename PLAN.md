@@ -82,7 +82,7 @@ Passwords and verification codes stay with the owner.
 
 - [x] Set up the HOA mailbox in Zoho (verification TXT record added at HostGator on 2026-12-06)
 - [x] ~~Import the old HostGator mailbox into Zoho~~ Not needed: the owner has no old HostGator mail worth keeping
-- [ ] Download a full cPanel backup of the HostGator account and keep it off HostGator
+- [x] Download a full cPanel backup of the HostGator account and keep it off HostGator (owner has it)
 
 ## Phase 6: DNS cutover (owner + Claude)
 
