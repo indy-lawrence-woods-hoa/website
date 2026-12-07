@@ -86,15 +86,17 @@ Passwords and verification codes stay with the owner.
 
 ## Phase 6: DNS cutover (owner + Claude)
 
-- [ ] Export the current zone file from cPanel's Zone Editor (Cloudflare's import is a scan and can miss records)
-- [ ] Add the domain to Cloudflare; compare its imported records against the zone file and review:
-  - [ ] the `google-site-verification=…` TXT record (keeps Search Console verified)
-  - [ ] Zoho MX records (mx/mx2/mx3.zoho.com), SPF `v=spf1 include:zohomail.com ~all` replacing HostGator's, the Zoho DKIM record (`zmail._domainkey`, value in Zoho admin under DNS Mapping), the `zoho-verification` TXT, and a DMARC record
+- [x] ~~Export the current zone file from cPanel's Zone Editor~~ Used the full record list captured from the HostGator portal on 2026-12-06 instead; Cloudflare's scan found all 29 records
+- [x] Add the domain to Cloudflare (2026-12-06; assigned nameservers `alaric.ns.cloudflare.com`, `bella.ns.cloudflare.com`); compare its imported records against the zone file and review:
+  - [x] the `google-site-verification=…` TXT record (keeps Search Console verified)
+  - [x] Zoho MX records (mx/mx2/mx3.zoho.com), SPF `v=spf1 include:zohomail.com ~all` replacing HostGator's, the Zoho DKIM record (`zmail._domainkey`, value in Zoho admin under DNS Mapping), the `zoho-verification` TXT, and a DMARC record
   - [ ] In Zoho, click "Verify all records" under Email Setup > DNS Mapping
-  - [ ] remove records that point at HostGator
-- [ ] Attach `indylawrencewoods.org` and `www` to the Pages project
-- [ ] Change nameservers at Launchpad/HostGator to Cloudflare's (owner)
+  - [x] remove records that point at HostGator (27 cPanel/HostGator records deleted). Two **temporary** DNS-only records keep the old site reachable until Pages is attached: `A @ 108.179.243.172` and `CNAME www indylawrencewoods.org`. Delete each just before attaching that hostname to Pages.
+- [ ] Change nameservers at Launchpad/HostGator to Cloudflare's (owner). Mail switches to Zoho at this moment; the website stays on HostGator via the temporary records
+- [ ] Zone shows Active (use "Check nameservers now" on the zone Overview)
+- [ ] Attach `indylawrencewoods.org` and `www` to the Pages project (Pages can't attach the apex until the zone is active); wait for Active + certificate
 - [ ] Verify from outside: site, HTTPS, redirects, `ads.txt`, mail records (Claude)
+- [ ] Check `robots.txt`: Cloudflare's Bot Preference Sync (left on) prepends lines; make sure Googlebot and Mediapartners-Google aren't blocked and the sitemap line survives
 - [ ] Send and receive test email both ways (owner)
 - [ ] Submit `sitemap.xml` in Search Console
 
