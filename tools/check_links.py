@@ -74,6 +74,8 @@ def crawl(base: str) -> list[str]:
         parser.feed(body.decode("utf-8", "replace"))
         for link in parser.found:
             u = urlparse(urljoin(base + path, link))
+            if u.path.startswith("/cdn-cgi/"):
+                continue  # added by Cloudflare at the edge (e.g. email obfuscation), not our files
             if u.scheme in ("http", "https") and u.netloc in (host, "indylawrencewoods.org"):
                 queue.append(u.path or "/")
     print(f"crawled {len(seen)} internal URLs")
